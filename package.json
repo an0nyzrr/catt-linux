@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "electron:dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
     "build:electron": "tsc -p electron/tsconfig.json",
-    "dist:linux": "npm run build && npm run build:electron && electron-builder --linux AppImage deb rpm"
+    "dist:linux": "npm run build && npm run build:electron && electron-builder --linux AppImage deb"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -33,6 +33,6 @@
     "productName": "CATT",
     "directories": { "output": "release" },
     "files": ["dist/**/*", "dist-electron/**/*", "package.json"],
-    "linux": { "target": ["AppImage", "deb", "rpm"], "category": "Video", "maintainer": "CATT Team" }
+    "linux": { "target": ["AppImage", "deb"], "category": "Video", "maintainer": "CATT Team" }
   }
 }
