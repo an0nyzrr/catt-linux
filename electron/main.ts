@@ -1,4 +1,4 @@
-import {app,BrowserWindow,WebContentsView,ipcMain,Menu,shell,session} from "electron";
+import {app,BrowserWindow,WebContentsView,ipcMain,Menu,shell} from "electron";
 import path from "node:path";
 
 const TIKTOK_HOME="https://www.tiktok.com/foryou";
