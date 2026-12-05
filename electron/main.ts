@@ -18,6 +18,15 @@ function createWindow(){
  tiktokView.webContents.session.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
  void tiktokView.webContents.loadURL(TIKTOK_HOME);
 
+ ipcMain.removeAllListeners("catt:tiktok:bounds");
+ ipcMain.removeAllListeners("catt:tiktok:visible");
+ ipcMain.removeHandler("catt:tiktok:reload");
+ ipcMain.removeHandler("catt:tiktok:back");
+ ipcMain.removeHandler("catt:tiktok:forward");
+ ipcMain.removeHandler("catt:tiktok:open-external");
+ ipcMain.removeHandler("catt:window:minimize");
+ ipcMain.removeHandler("catt:window:toggle-maximize");
+ ipcMain.removeHandler("catt:window:close");
  ipcMain.on("catt:tiktok:bounds",(event,bounds:{x:number;y:number;width:number;height:number})=>{
   if(event.sender!==win.webContents||!bounds)return;
   const values=[bounds.x,bounds.y,bounds.width,bounds.height];
