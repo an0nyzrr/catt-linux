@@ -41,6 +41,25 @@ jobs:
           fi
       - name: Build Linux packages
         run: npm run dist:linux
+      - name: Capture CATT desktop screenshot
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick
+          xvfb-run -a bash -lc '
+            ./node_modules/.bin/electron . --no-sandbox --disable-gpu > /tmp/catt-electron.log 2>&1 &
+            app_pid=$!
+            trap "kill $app_pid 2>/dev/null || true" EXIT
+            sleep 18
+            import -window root catt-desktop.png
+            test -s catt-desktop.png
+          '
+      - name: Upload desktop screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: CATT-Desktop-Screenshot
+          path: catt-desktop.png
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
