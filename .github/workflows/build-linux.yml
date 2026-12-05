@@ -1,0 +1,55 @@
+name: Build CATT for Linux
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "src/**"
+      - "electron/**"
+      - "vite.config.*"
+      - "electron-builder.*"
+      - ".github/workflows/build-linux.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check project files
+        run: |
+          if [ ! -f package.json ]; then
+            echo "::error::CATT source is not in this repository yet. Upload package.json and the project files, then run this workflow again."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Build Linux packages
+        run: npm run dist:linux
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CATT-Linux
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            release/*.AppImage
+            release/*.deb
+          if-no-files-found: error
+          retention-days: 14
