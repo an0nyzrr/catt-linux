@@ -33,6 +33,6 @@
     "productName": "CATT",
     "directories": { "output": "release" },
     "files": ["dist/**/*", "dist-electron/**/*", "package.json"],
-    "linux": { "target": ["AppImage", "deb", "rpm"], "category": "Video" }
+    "linux": { "target": ["AppImage", "deb", "rpm"], "category": "Video", "maintainer": "CATT Team" }
   }
 }
